@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大富翁电子银行</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>大富翁电子银行</h1>
+
+        <!-- 游戏设置界面 -->
+        <div id="setup-screen" class="screen">
+            <h2>游戏设置</h2>
+            <div class="form-group">
+                <label for="player-count">玩家人数：</label>
+                <select id="player-count">
+                    <option value="2">2人</option>
+                    <option value="3">3人</option>
+                    <option value="4" selected>4人</option>
+                    <option value="5">5人</option>
+                    <option value="6">6人</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="initial-money">初始金额：</label>
+                <input type="number" id="initial-money" value="15000" min="1000" step="1000">
+            </div>
+            <div id="player-names-container">
+                <h3>玩家名称</h3>
+                <div id="player-names"></div>
+            </div>
+            <button id="start-game" class="btn btn-primary">开始游戏</button>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 骰子区域 -->
+            <div class="dice-section">
+                <div class="dice-container">
+                    <div class="dice" id="dice1">1</div>
+                    <div class="dice" id="dice2">1</div>
+                </div>
+                <div id="dice-result"></div>
+                <button id="roll-dice" class="btn btn-secondary">掷骰子</button>
+            </div>
+
+            <!-- 玩家列表 -->
+            <div id="players-container" class="players-grid"></div>
+
+            <!-- 转账区域 -->
+            <div class="transfer-section">
+                <h3>转账</h3>
+                <div class="transfer-form">
+                    <div class="form-group">
+                        <label for="from-player">付款方：</label>
+                        <select id="from-player"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="to-player">收款方：</label>
+                        <select id="to-player"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-amount">金额：</label>
+                        <input type="number" id="transfer-amount" min="1" value="100">
+                    </div>
+                    <button id="do-transfer" class="btn btn-primary">确认转账</button>
+                </div>
+            </div>
+
+            <!-- 银行操作 -->
+            <div class="bank-section">
+                <h3>银行操作</h3>
+                <div class="bank-form">
+                    <div class="form-group">
+                        <label for="bank-player">玩家：</label>
+                        <select id="bank-player"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-amount">金额：</label>
+                        <input type="number" id="bank-amount" min="1" value="200">
+                    </div>
+                    <div class="bank-buttons">
+                        <button id="bank-deposit" class="btn btn-success">从银行收款</button>
+                        <button id="bank-withdraw" class="btn btn-danger">向银行付款</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交易记录 -->
+            <div class="history-section">
+                <h3>交易记录</h3>
+                <div id="transaction-history"></div>
+            </div>
+
+            <!-- 重开游戏按钮 -->
+            <button id="restart-game" class="btn btn-warning">重新开始游戏</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
