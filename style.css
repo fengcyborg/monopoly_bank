@@ -145,6 +145,92 @@ h2, h3 {
     margin-top: 20px;
 }
 
+/* 常用金额设置 */
+#quick-amounts-container {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+#quick-amounts-container .hint {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+#quick-amounts-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#quick-amounts-inputs .form-group {
+    flex: 1;
+    min-width: 80px;
+    max-width: 120px;
+    margin-bottom: 0;
+    position: relative;
+}
+
+#quick-amounts-inputs input {
+    padding-right: 25px;
+}
+
+.remove-amount {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+    line-height: 1;
+}
+
+.remove-amount:hover {
+    color: #ff4444;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.btn-small:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 快捷金额按钮 */
+.quick-amount-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.quick-amount-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-amount-btn:hover {
+    background: rgba(255, 215, 0, 0.4);
+    transform: scale(1.05);
+}
+
 /* 骰子区域 */
 .dice-section {
     text-align: center;

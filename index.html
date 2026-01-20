@@ -31,6 +31,25 @@
                 <h3>玩家名称</h3>
                 <div id="player-names"></div>
             </div>
+            <div id="quick-amounts-container">
+                <h3>常用金额设置</h3>
+                <p class="hint">设置游戏中常用的金额，方便快速选择</p>
+                <div id="quick-amounts-inputs">
+                    <div class="form-group">
+                        <input type="number" class="quick-amount-input" value="200" min="1">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" class="quick-amount-input" value="500" min="1">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" class="quick-amount-input" value="1000" min="1">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" class="quick-amount-input" value="2000" min="1">
+                    </div>
+                </div>
+                <button id="add-quick-amount" class="btn btn-small">+ 添加金额</button>
+            </div>
             <button id="start-game" class="btn btn-primary">开始游戏</button>
         </div>
 
@@ -64,6 +83,7 @@
                     <div class="form-group">
                         <label for="transfer-amount">金额：</label>
                         <input type="number" id="transfer-amount" min="1" value="100">
+                        <div class="quick-amount-buttons" id="transfer-quick-amounts"></div>
                     </div>
                     <button id="do-transfer" class="btn btn-primary">确认转账</button>
                 </div>
@@ -80,6 +100,7 @@
                     <div class="form-group">
                         <label for="bank-amount">金额：</label>
                         <input type="number" id="bank-amount" min="1" value="200">
+                        <div class="quick-amount-buttons" id="bank-quick-amounts"></div>
                     </div>
                     <div class="bank-buttons">
                         <button id="bank-deposit" class="btn btn-success">从银行收款</button>

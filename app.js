@@ -2,7 +2,8 @@
 let gameState = {
     players: [],
     transactions: [],
-    initialMoney: 15000
+    initialMoney: 15000,
+    quickAmounts: [200, 500, 1000, 2000]
 };
 
 // DOM 元素
@@ -27,6 +28,10 @@ const bankDepositBtn = document.getElementById('bank-deposit');
 const bankWithdrawBtn = document.getElementById('bank-withdraw');
 const transactionHistory = document.getElementById('transaction-history');
 const restartGameBtn = document.getElementById('restart-game');
+const addQuickAmountBtn = document.getElementById('add-quick-amount');
+const quickAmountsInputs = document.getElementById('quick-amounts-inputs');
+const transferQuickAmounts = document.getElementById('transfer-quick-amounts');
+const bankQuickAmounts = document.getElementById('bank-quick-amounts');
 
 // 玩家颜色
 const playerColors = [
@@ -49,6 +54,14 @@ function bindEvents() {
     bankDepositBtn.addEventListener('click', () => bankOperation('deposit'));
     bankWithdrawBtn.addEventListener('click', () => bankOperation('withdraw'));
     restartGameBtn.addEventListener('click', restartGame);
+    addQuickAmountBtn.addEventListener('click', addQuickAmountInput);
+
+    // 绑定删除常用金额按钮事件
+    quickAmountsInputs.addEventListener('click', (e) => {
+        if (e.target.classList.contains('remove-amount')) {
+            e.target.parentElement.remove();
+        }
+    });
 }
 
 // 更新玩家名称输入框
@@ -67,6 +80,54 @@ function updatePlayerNameInputs() {
     }
 }
 
+// 添加常用金额输入框
+function addQuickAmountInput() {
+    const div = document.createElement('div');
+    div.className = 'form-group';
+    div.innerHTML = `
+        <input type="number" class="quick-amount-input" value="100" min="1">
+        <button type="button" class="remove-amount">&times;</button>
+    `;
+    quickAmountsInputs.appendChild(div);
+}
+
+// 获取所有常用金额
+function getQuickAmounts() {
+    const inputs = document.querySelectorAll('.quick-amount-input');
+    const amounts = [];
+    inputs.forEach(input => {
+        const value = parseInt(input.value);
+        if (value > 0) {
+            amounts.push(value);
+        }
+    });
+    return amounts.sort((a, b) => a - b);
+}
+
+// 渲染快捷金额按钮
+function renderQuickAmountButtons() {
+    const amounts = gameState.quickAmounts;
+
+    [transferQuickAmounts, bankQuickAmounts].forEach(container => {
+        container.innerHTML = '';
+        amounts.forEach(amount => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quick-amount-btn';
+            btn.textContent = `$${formatMoney(amount)}`;
+            btn.addEventListener('click', () => {
+                // 根据容器确定要更新的输入框
+                if (container === transferQuickAmounts) {
+                    transferAmountInput.value = amount;
+                } else {
+                    bankAmountInput.value = amount;
+                }
+            });
+            container.appendChild(btn);
+        });
+    });
+}
+
 // 开始游戏
 function startGame() {
     const count = parseInt(playerCountSelect.value);
@@ -76,6 +137,7 @@ function startGame() {
     gameState.initialMoney = initialMoney;
     gameState.players = [];
     gameState.transactions = [];
+    gameState.quickAmounts = getQuickAmounts();
 
     for (let i = 0; i < count; i++) {
         gameState.players.push({
@@ -91,6 +153,7 @@ function startGame() {
 
     renderPlayers();
     updatePlayerSelects();
+    renderQuickAmountButtons();
     renderTransactions();
 }
 
